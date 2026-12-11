@@ -1,0 +1,33 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+--- Vertex ---
+'Erdos580.Graph.degree_deleteZero_loss_le_one' depends on axioms: [propext, Quot.sound]
+'Erdos580.Graph.numHigh_deleteZero' depends on axioms: [propext, Quot.sound]
+'Erdos580.vertexTarget_odd_of_even' depends on axioms: [propext, Quot.sound]
+'Erdos580.vertexTarget29_of_vertexTarget28' depends on axioms: [propext, Quot.sound]
+
+--- Density ---
+'Erdos580.normalized_edge_balance' depends on axioms: [propext, Quot.sound]
+'Erdos580.normalized_density_remainder' depends on axioms: [propext, Quot.sound]
+'Erdos580.external_cut_identity' depends on axioms: [propext, Quot.sound]
+'Erdos580.common_neighbor_budget' depends on axioms: [propext, Quot.sound]
+'Erdos580.n28_spider_degree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.n28_spider_other_outside' depends on axioms: [propext, Quot.sound]
+
+--- CycleMask ---
+'Erdos580.N28.count_permitted_masks' depends on axioms: [propext]
+'Erdos580.N28.mask_size_at_most_four' depends on axioms: [propext, Quot.sound]
+
+--- Ledger data ---
+
+--- Ledger proof and audit ---
+'Erdos580.N28.baseline_cardinalities' does not depend on any axioms
+'Erdos580.N28.early_membership_checks' does not depend on any axioms
+'Erdos580.N28.replay_spine_exact' does not depend on any axioms
+'Erdos580.N28.replay_drot_exact' does not depend on any axioms
+'Erdos580.N28.frontier_cardinalities' does not depend on any axioms
+'Erdos580.N28.remove_spanning_c9_exact' does not depend on any axioms
+'Erdos580.N28.terminal_list_exact' does not depend on any axioms
+'Erdos580.N28.audited_stages_rule_out' depends on axioms: [propext, Quot.sound]
+
+All Lean modules built successfully.

@@ -1,0 +1,3 @@
+# Preserve the supplied files byte-for-byte so the certificate hashes survive checkout.
+erdos580-source/** -text
+erdos580-lean/** -text

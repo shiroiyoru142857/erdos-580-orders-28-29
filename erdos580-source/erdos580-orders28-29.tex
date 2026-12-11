@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pgood}{\mathcal P}
+\newcommand{\Kcap}{\mathcal K}
+\newcommand{\NF}{\operatorname{N}}
+\title{The vertex formulation of Erd\H{o}s Problem 580\\ at orders 28 and 29}
+\author{}
+\date{Research draft, 11 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+We give a computer-assisted proof of the vertex formulation of Erd\H{o}s Problem 580 at orders \(28\) and \(29\). For the even order, the edge-minimal-host reductions of Marquez Rivera give 1,016 pairs consisting of a target tree and a high-side edge count. We exclude these by exact longest-cycle and rooted-embedding tests, supplemented by structural proofs for the final path cores, block envelopes and three exceptional trees. The order \(29\) follows by deleting a vertex. The accompanying integer replay is separate from the Lean verification of selected supporting statements; this draft does not claim a Lean proof of the full order-\(28\) theorem or a proof for all orders.
+\end{abstract}
+
+\section{Statement and normalization}
+
+Write \(\Pgood(n)\) for the following assertion. Every finite simple graph on \(n\) vertices with at least \(\lceil n/2\rceil\) vertices of degree at least \(\lceil n/2\rceil\) contains every nonempty tree on at most \(\lfloor n/2\rfloor\) vertices, as a not necessarily induced subgraph. This is the vertex formulation recorded in \cite{bloom}. Zhao \cite{zhao} proved the stronger edge formulation for sufficiently large orders. The previously released verification of \(\Pgood(n)\) through order \(27\) is due to Marquez Rivera \cite{rivera}.
+
+\begin{theorem}\label{main}
+\(\Pgood(28)\) and \(\Pgood(29)\) hold. In conjunction with \cite{rivera}, the vertex formulation therefore holds for all \(n\le29\).
+\end{theorem}
+
+It suffices at even order \(2k\) to treat trees of order exactly \(k\): a smaller tree can be enlarged by adjoining leaves and then recovered by restriction. At odd order \(2k+1\), deleting an arbitrary host vertex preserves at least \(k\) vertices of degree at least \(k\), and the target tree order remains at most \(k\). We prove the even claim for \(k=14\).
+
+For a fixed absent tree take an edge-minimal counterexample. Following \cite{rivera}, there are then exactly \(k\) high vertices, denoted \(L\), all of degree exactly \(k\). The remaining \(k\) vertices \(S\) are independent and have degrees at most \(k-1\). Indeed, if there are at least \(k+2\) high vertices, deleting an edge leaves \(k\). If there are exactly \(k+1\), minimality forces each edge to have both endpoints among those vertices, of degree exactly \(k\), yielding a \(K_{k+1}\) and an embedding. With exactly \(k\), edges within \(S\) are deletable; a high vertex of degree larger than \(k\) has an edge to \(S\), also deletable.
+
+Write \(H=G[L]\), \(B=G[L,S]\), \(m=e(H)\), \(E=e(B)\). For a target tree \(T\), let \(F\) be its core obtained by stripping its original leaves, let \(f=|F|\), and let \(\ell_v\) count original leaves at \(v\in F\). Summation over \(L\) gives
+\[
+E=k^2-2m,\qquad e(G)=k^2-m,\qquad
+d_B(x)=k-d_H(x)\quad(x\in L).
+\]
+After a partial embedding of the core, any unplaced original leaves whose parents lie in \(L\) can be attached greedily. We use the Erd\H{o}s--S\'os bound and its equality classification in \cite[Theorem 2]{riordan}: at equality, a nonstar forbidden tree of order \(s\) forces a disjoint union of \(K_{s-1}\)'s; for a star the equality host is \((s-2)\)-regular. The diameter-at-most-five and path-plus-star target families are covered by \cite{ps,blw}.
+
+\section{Initial finite domain}
+
+We use the initial inequalities of \cite[Sections 2--5]{rivera}. We summarize their inputs so that the inventory can be reproduced independently. For targets not covered above,
+\[
+2k+1\le m,\qquad 2m<k(f-2).
+\]
+For the first bound use Erd\H{o}s--S\'os on \(G\); equality at its edge threshold is inconsistent with vertices of degree \(k\). For the second, \(H\) cannot contain \(F\). If equality holds for a nonstar core, then \(H\) consists of copies of \(K_{f-1}\). There are at least two copies and \(r=k-f\) obeys \(r+2\ge f\). A low vertex of degree at least \(r+2\) meets two copies. Choose a core leaf carrying at most \(r/2\) original leaves and a copy meeting this low vertex in the smallest positive number of neighbors. Put the remaining core in that clique with its attachment vertex adjacent to the chosen low vertex; its neighborhood outside the clique supplies the deleted core leaf's original leaves. This gives the strict bound. A star core belongs to the already excluded small-diameter class.
+
+The rectangular peeling bound for an oriented tree with color sizes \(a,b\), on host shores of sizes \(x,y\), is
+\[
+R(x,y;a,b)=(b-1)x+(a-1)y-(a-1)(b-1)
+\]
+when \(x\ge a,y\ge b\), and \(xy\) otherwise. If minimum degrees \(b,a\) survive peeling, a rooted tree embeds greedily; otherwise charge every deleted edge to its first removed endpoint until a shore falls below its required order. On each orientation, remove the original leaves on the prospective low shore, apply this bound, and restore them at high vertices. If the reduced tree has a leaf on its first shore and both shore sizes are at least two, we also apply the sharper bound of \cite[One-leaf improvement]{rivera}:
+\[
+\min\{R(k,k;a,b),\;
+        \max[R(k,k;a-1,b),(a-1)k+(k-a)(b-1)]\}.
+\]
+In the exceptional-parent case, where only a core leaf on the second shore carries original leaves, put \(D=a+\ell_w-1\). The additional upper bound on \(E\) is
+\[
+\max\{R(k,k;a,b),\, kD,\,(k-a+1)D+(a-1)(k-a)\}.
+\]
+
+For the final initial filter, the uniform low-degree cap used by the screen is
+\[
+U=\min\left\{k-1,\ 
+\max\left(f-1+\max_{v\in F}\ell_v,\ 
+             \left\lceil\frac{(k+1)(f-2)}2\right\rceil-m\right)-1\right\}.
+\]
+If a low vertex reaches both inner thresholds, Erd\H{o}s--S\'os on \(H\) together with that vertex gives the core and enough room for its leaves. Equality is excluded by its degree exceeding \(f-2\). For a core orientation \((a,b)\) with total low-parent leaf load \(t\), put \(D=a+t\). If \(g\) columns of \(B\) have degree at least \(D\), the absence of a peelable embedding requires
+\[
+gD\le E\le
+(k-g)\min(U,D-1)+\min\{gU,R(k,g;a,b)\}.
+\]
+We also apply the same condition after dropping the first-shore core leaves but retaining \(D\). This is valid by first restoring those leaves and the original leaves on low parents \cite{rivera}. The code scans \(0\le g\le k\) exactly.
+
+The tree generator starts at the singleton and applies every possible leaf attachment, identifying equal unrooted trees by the minimum rooted AHU code over the center or two centers. Completeness follows by deleting a leaf from an arbitrary tree. The order-\(14\) inventory has \(3{,}159\) tree types; the preceding inequalities leave \(117\) types and \(1{,}016\) pairs \((T,m)\). These counts agree with the exploratory table in \cite{rivera}; we use its reductions, not a prior order-\(28\) certificate.
+
+\section{From the initial domain to 171 pairs}
+
+\paragraph{Longest cycle and exact clauses.}
+Forest hosts \(H\) are excluded by the lower bound on \(m\). Fix a longest cycle of length \(c\), labeled \(0,1,\ldots,c-1\). To bound \(m\), apply Kopylov's bound \cite{kopylov,fklv} to each block. A block of order \(n\le c\) contributes at most \(\binom n2\). A larger block contributes at most the maximum of \(h(n,c+1,j)\) for \(j=2,\lfloor c/2\rfloor\), where
+\[
+h(n,l,j)=\binom{l-j}{2}+j(n-l+j).
+\]
+For \(c=3\) a 2-connected block has order at most three. A block has weight \(n-1\); the weights sum to at most \(k-1\), and their partitions give an integer upper bound.
+
+The remaining optional \(H\)-edges are constrained by valid forbidden subsets. For each deletion of up to two edges of \(F\) that leaves path components, place the non-singleton paths along disjoint cyclic segments and singleton components at unused vertices. If the omitted edges are all present, these placements embed \(F\); their set is therefore forbidden. A vertex outside the cycle cannot see two consecutive cycle vertices, since it could then lengthen the cycle. Each of these conditions becomes a forbidden subset of optional edges. The exact search maintains a chosen edge set and remaining edges; after selecting an edge it removes edges that would complete a forbidden set. A partition of the remaining edges into pairwise incompatible groups provides a rigorous cardinality bound. An unsuccessful or capped branch contributes no exclusion. This step leaves \(359\) pairs.
+
+\paragraph{Low-neighbor masks on the cycle.}
+Put a specified core vertex \(w\) at a single low vertex, and place path components of \(F-w\) along disjoint cycle segments. Require the marked attachment positions of these paths to be neighbors of the low vertex. The singleton components and the original leaves at \(w\) can then go into unused high neighbors. In a counterexample each such layout places an exact upper bound on the number of neighbors off the cycle, given the cycle-neighbor mask. Project to possible counts on and off the cycle. The integer recurrence over the \(k\) low vertices bounds the total off-cycle incidence for every on-cycle incidence. The identity \(d_B(x)=k-d_H(x)\), and the fact that an off-cycle vertex has at most \(\lfloor c/2\rfloor\) cycle neighbors in \(H\), limit the possible totals. This filter leaves \(289\) pairs before combining the independent filters below.
+
+\paragraph{Rooted forests and the single external vertex.}
+\begin{lemma}[Rooted rectangular test with multiple leaf parents]\label{lem:cheap-hybrid}
+Let \(G\) be a normalized \(T\)-free candidate with \(V(G)=L\sqcup S\), \(|L|=|S|=k\), \(d_G(x)=k\) for \(x\in L\), and \(S\) independent. Set \(H=G[L]\), \(B=G[L,S]\), \(m=e(H)\), and \(E=e(B)=k^2-2m\). Let \(F\) be the tree obtained from \(T\) by deleting its original leaves, \(f=|F|\), and \(\ell_v=|N_T(v)\setminus V(F)|\). Write \(F=A\sqcup C\) for its oriented bipartition, \(a=|A|\), \(b=|C|\), and fix \(w\in C\) with \(\lambda=\ell_w>0\). Put
+\[
+ j=d_F(w),\qquad t=\sum_{v\in C\setminus\{w\}}\ell_v,\qquad
+ D_0=a+t,\qquad D_1=a+t+\lambda .
+\]
+Suppose \(d_G(s)\le U\) for every \(s\in S\). Define
+\[
+ R(k,g)=
+ \begin{cases}
+ kg,&g<b\ \text{or}\ k<a,\\
+ (b-1)k+(a-1)(g-b+1),&\text{otherwise}.
+ \end{cases}
+\]
+Then at least one of the following alternatives holds:
+\begin{enumerate}
+\item There is an integer \(0\le g_0\le k\), with \(g_0=0\) if \(U<D_0\), such that
+\[
+ g_0D_0\le E\le(k-g_0)\min(U,D_0-1)+\min(g_0U,R(k,g_0)).
+\]
+\item There are integers \(a\le x\le k\) and \(0\le g\le k-b\) satisfying
+\begin{align*}
+ &g=0\ \text{or}\ W_x\ge D_1,\qquad
+  gD_1\le E\le gW_x+(k-g)\min(U,D_1-1),\\
+ &E\ge kx-M_x,\qquad
+ g(x-j+1)+(k-g)\max(0,x-D_1+1)\le M_x,
+\end{align*}
+where \(W_x=\min(U,k-x+j-1)\) and \(M_x\) is the minimum of
+\[
+ 2m,\qquad m+\min\!\left\{\binom{x}{2},\left\lfloor\frac{x(f-2)}{2}\right\rfloor\right\},\qquad x(k-1),
+\]
+and, when \(j=1\), additionally \(x(D_0-1)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If the subgraph of \(B\) on \(L\) and the \(S\)-vertices of original degree at least \(D_0\) has no subgraph with minimum degrees \(b\) on \(L\) and \(a\) on \(S\), rectangular peeling gives the first alternative, with \(g_0\) its number of \(S\)-vertices.
+
+Otherwise let \(X,Y\) be its two surviving parts. Suppose an \(s\in S\) of original degree at least \(D_1\) has at least \(j\) neighbors in \(X\). Send \(w\) to \(s\), and preassign each of the \(j\) components of \(F-w\) a distinct root in \(N_B(s)\cap X\); its root is the former neighbor of \(w\). Reserving \(s\) reduces the required degrees to \(b-1\) on \(X\) and \(a\) on \(Y\setminus\{s\}\). Embed the rooted forest greedily, counting all preassigned vertices as occupied: before the next image is selected there are fewer than \(a\) occupied images on \(L\) if its side is \(L\), and fewer than \(b-1\) on the available \(S\)-side if its side is \(S\). Now occupy \(t\) fresh \(L\)-neighbors for the original leaves of the other \(S\)-parents, since each of those parents has degree at least \(a+t\) and initially exactly \(a\) images lie in \(L\). Next attach the \(\lambda\) leaves at \(s\), which has degree at least \(a+t+\lambda\). All remaining leaf parents lie in \(L\), so each remaining leaf can be attached using degree \(k\). This is a contradiction.
+
+In particular each degree-at-least-\(D_1\) vertex has at most \(j-1\) neighbors in \(X\), and none belongs to \(Y\) because \(j\le a\) and every vertex of \(Y\) has at least \(a\) such neighbors. With \(x=|X|\) and \(g=|\{s\in S:d_G(s)\ge D_1\}|\), these observations yield \(x\ge a\), \(g\le k-b\), and the asserted column degree bounds. Normalization says that the number of missing edges between \(X\) and \(S\) equals \(\sum_{u\in X}d_H(u)\). This sum is at most \(2m\), at most \(x(k-1)\), and at most \(m+e(H[X])\). Since \(H[X]\) is \(F\)-free (an \(F\) in \(L\) extends by degree \(k\)), the ordinary Erd\H{o}s--S\'os theorem gives \(e(H[X])\le\lfloor x(f-2)/2\rfloor\). If \(j=1\), send the former neighbor of \(w\) to any \(u\in X\), embed \(F-w\) greedily, and attach the \(t\) leaves at \(S\)-parents as before. Exactly \(a+t\) positions of \(L\) are occupied, including \(u\) itself, so \(d_H(u)\ge a+t\) would let us place \(w\) in \(L\) and finish. Hence \(d_H(u)\le D_0-1\) for every \(u\in X\). This proves the bound \(M_x\). Counting actual edges or missing edges in the \(X\)-by-\(S\) rectangle gives the remaining two inequalities in the second alternative.
+\end{proof}
+
+\paragraph{Finite check.}
+For each of the \(1{,}016\) screened \((T,m)\) pairs on the \(117\) residual \(14\)-vertex tree types, take
+\[
+ U=\min\!\left(k-1,\max\!\left(f-1+\max_{v\in F}\ell_v,\,
+ \left\lceil\frac{(k+1)(f-2)}{2}\right\rceil-m\right)-1\right)
+\]
+from the one-external-vertex lemma. Test both orientations and every \(w\) with \(\ell_w>0\); discard a pair if for some such choice neither alternative in Lemma~\ref{lem:cheap-hybrid} has an integer solution. The exact integer replay discards \(132\) pairs and leaves \(884\) pairs on \(113\) types. This is a reduction of the original screened input, not a count disjoint from other filters and not by itself a proof at host order \(28\).
+
+We also use a sharper degree threshold for a single external low vertex. For a core label \(p\) and \(J\supseteq N_F(p)\), add edges from \(p\) to the used labels \(J\), and find the minimum leaf load \(L(p,J)\) among spanning embeddings of \(F\) in this enlarged core, measured at the preimage of \(p\). With the maximum over an empty index set taken as zero, the threshold
+\[
+D_{\rm ext}=\max_{p,J:\,L(p,J)>0}\bigl(|J|+L(p,J)\bigr)
+\]
+is sufficient to extend any copy of \(F\) using one selected low vertex of degree at least \(D_{\rm ext}\). Its degree minus \(|J|\) counts unused high neighbors. All other original leaves are then attached at high parents. Exact rooted search yields this threshold for each used tree; the degree cap can be recomputed from Erd\H{o}s--S\'os on \(H+s\), requiring strict inequality at a possible equality case (in particular, when \(f-1\mid k+1\) and \(D_{\rm ext}\le f-2\)). A simpler pendant-arm reversal test is also supplied and gives the same last frontier when combined with the other filters. These alternative tests are not counted twice.
+
+\paragraph{Path cores.}
+For the remaining \(P_{10}\) cores, \(m\ge43\). Two distinct components of \(H\) with paths of orders summing to at least \(13\) allow an unmarked internal position of the \(10\)-vertex spine to be omitted: there are at least five choices and only four original leaves. Its two neighbors can be placed in those components and joined via a common low vertex, since their high-side degrees sum to at most \(k-2\). If no such pair of paths exists, apply Kopylov to the cone over each nontrivial component (adding a universal vertex). A component of order \(s\) and longest path order \(p\) has a cone of circumference at most \(p+1\), so if \(s>p\) its edge bound is
+\[
+\max_{j\in\{2,\lfloor(p+1)/2\rfloor\}}
+\left[\binom{p+2-j}{2}+j(s-p-1+j)\right]-s.
+\]
+Use the clique bound when \(s=p\). The integer partition check with \(s\)'s summing to \(14\), \(p\le9\), and distinct component path orders summing to at most \(12\), has maximum \(42\) over disconnected hosts. For connected \(H\), its cone is 2-connected, on \(15\) labels and with at least \(57\) edges, and has circumference at most \(10\) if \(P_{10}\) is absent. The stability theorem \cite[Theorem 2.2]{fklv} gives \(H\subseteq K_4\vee \overline K_{10}\): the universal cone vertex must be in the clique, and the competing stability template has too few edges. The same conclusion can be obtained at \(m=40\) by the sharper disconnected partition analysis in the artifacts, but is not needed here. The cover criterion in the next section finishes this subgraph case.
+
+Taking the union of closed pairs, not summing overlaps, leaves \(171\) pairs in \(41\) target types. Their possible longest-cycle obligations are \(149\) for \(c=8\), \(68\) for \(c=9\), \(16\) for \(c=10\), and one for \(c=11\); one pair can occur at more than one cycle order.
+
+\section{Block envelopes and the spanning case}
+
+\begin{lemma}\label{cover}
+At \(k=14\), a normalized host with a vertex cover of size at most five in \(H\) contains every \(14\)-vertex tree.
+\end{lemma}
+\begin{proof}
+Pad the cover to size five. The other nine high vertices \(I\) are independent and each has exactly 14 neighbors in the complementary set \(O\) of order 19. Some \(o_1\in O\) therefore sees at least seven vertices of \(I\). Put a maximum-degree vertex of the larger tree color in \(o_1\), and put the smaller color of size \(p\le7\) into \(I\cap N(o_1)\). A remaining vertex of degree \(j+1\) has at least \(13-5j\) images in \(O\setminus\{o_1\}\). For a subset of those vertices with minimum surplus \(j\ge1\), its size plus one is at most \((p-1)/j\), because \(p-1\) is the total degree surplus on this color. Hall's inequality follows when \(j=1,2\); it is immediate for \(j=0\). The only possible remaining case is \(p=7\) and two vertices of degree four with all others leaves. Their neighborhoods share exactly one vertex and cover the smaller color. Choose a distinct \(o_2\) seeing at least four of \(I\), which exists since otherwise the incidence total is at most \(9+18\cdot3<126\). Choose the shared image in \(N(o_1)\cap N(o_2)\), then three other images adjacent to \(o_2\) and three unused neighbors of \(o_1\). The remaining degree-one vertices can be placed greedily in \(O\).
+\end{proof}
+
+The nonspanning cases of \(c=8,9\) are handled by the block envelope replay. An admissible block-weight partition of \(H\) gives a union of complete blocks as an edge envelope, with all allowed attachments. Its \(c\)-block contains the fixed labeled longest cycle. The search starts at that envelope and exhibits an explicit tree embedding witness; it branches by deleting one ordinary witness edge whenever an unknown host could fail to keep that witness. The search may use up to two distinct low vertices for nonadjacent degree-two positions of the original tree. An intended bridge between high images \(x,y\) can be supplied by a distinct low vertex when \(d_H(x)+d_H(y)\le14-r\), for \(r\) simultaneous bridges: the common low neighborhood has at least \(r\) labels by normalization. Ordinary witness edges and the fixed cycle are respected. Bridge compatibility only improves when edges are deleted, so this branching is exhaustive. A cutoff leaves the branch unresolved. The replay excludes all \(149\) nonspanning obligations for \(c=8\) and all \(68\) for \(c=9\).
+
+For spanning 2-connected \(H\), at \(c=8\) the stability theorem with parameter \(9\) forces \(H\subseteq K_4\vee\overline K_{10}\) in the relevant density range \(m\ge45\); apply Lemma~\ref{cover}. At \(c=9\), we give the last stability branches explicitly. In the notation of \cite[Section 2.3 and Theorem 2.3]{fklv}, \(h(14,10,3)=42\), so \(m\ge45\) forces one of the four template classes. In \(\mathcal G_1\) the sparse template has 40 edges and the other has cover at most five; \(\mathcal G_2\) also has cover at most five. In \(\mathcal G_4\) the three-clique and three allowed incidences per outside vertex give a base count of \(36\); each two-vertex star adds at most one and larger stars are a net loss. Thus the bound is \(41\).
+
+For \(\mathcal G_3\), let \(J\) be the union of at least two stars and let \(j=|J|\). All its external edges go to an interface \(\{u,v\}\). Two-vertex components contribute at most five edges each, including incidences to the interface; components of order \(s\ge3\) contribute at most \(2s\). Thus
+\[
+ m\le46-2j+\binom{10-j}{2}+\lfloor j/2\rfloor .
+\]
+The bound is at most \(43\) for \(j\ge6\). For \(j=5\) the remaining graph has order 9 and at least 34 edges. The 3-star supplies a \(u,v\) path of length three (its leaves keep both template edges by 2-connectivity and the center must reach the other interface vertex). The 9-vertex graph has minimum degree at least six, hence a Hamilton \(u,v\) path by the Hamilton closure theorem \cite{bc}; combining gives a forbidden long cycle.
+
+For \(j=4\) the satellites are two copies of \(K_2\). Put \(Q=H-J\). The graph \(Q+uv\) is 2-connected: after any deletion an excursion through \(J\) can only connect \(u\) to \(v\), and can instead use \(uv\). If a satellite edge remains, both its endpoints have interface neighbors and the pair meets both interface vertices; it supplies a \(u,v\) path of length three and \(e(Q)\ge35\). If neither edge remains, a satellite supplies a path of length two and \(e(Q)\ge37\). The exact small closure check used here proves \(u,v\) paths on 8 and 9 vertices, respectively, in these two cases. To see why it suffices, on an \(n\)-vertex graph add any missing edge whose degree sum is at least \(2n-p+1\). A new \(p\)-vertex \(u,v\) path restricts to \(p\) labels on which the original degree sum is at least \(p+1\). Adding a dummy adjacent only to \(u,v\) lets us reverse the edge addition using Hamilton closure on \(p+1\) vertices. The terminal complements at order ten have at most ten or eight edges, and every remaining complement edge has endpoint degree sum at least \(p-2\). The checker enumerates sorted degree sequences and all their realizations, and tests every fixed endpoint pair with \(Q+uv\) 2-connected. It checks 412 and 4 realizations, respectively, with no exceptions. Thus each case produces a cycle of length at least ten.
+
+\section{Final three targets and reproducibility}
+
+After the block envelopes, \(34\) pairs still have at least one obligation. Eliminating the spanning \(c=9\) branch leaves \(16\) pairs, on three labeled targets (zero-based generator indices \(17,67,92\)). These have \(m\ge45\). For indices \(17,92\) we allow three omitted core edges in the path-placement search and add the valid three-edge outside ears that would lengthen the fixed cycle. The positive exact refutation sizes, for \((i,c)=(17,10),(17,11),(92,10)\), are respectively \(3639,177,1291\) in the supplied checker.
+
+Index \(67\) is the spider with arm lengths \(4,4,5\); the core arms have lengths \(3,3,4\), and \(c=10\). Any low vertex meeting two cycle vertices at cyclic distance four or five permits a length-three core arm through that low vertex and two consecutive unused cycle labels. Place the other arms on the two directions of the cycle: at center 0 these consume labels \(1,2,3\) and \(9,8,7,6\), or the reversed allocation, leaving \(\{4,5\}\) or \(\{5,6\}\). Avoiding distance five already allows at most five cycle neighbors. Equality would choose exactly one of each opposite pair. If $i$ were chosen, excluding $i+4$ would then force its opposite $i-1$ to be chosen. Repeating forces all ten, a contradiction. Hence at most four cycle neighbors are allowed (also checked over all \(2^{10}\) masks). Writing \(C\) for the fixed cycle and \(O=L\setminus C\), the final rows for index \(67\) have \(m\le51\). Normalization gives
+\[
+ \sum_C d_H\ge 140-14\cdot4=84,\qquad
+ \sum_O d_H\le 2m-84\le18 .
+\]
+Every outside vertex has degree at most \(5+3=8\) in \(H\). If \(xz\) is a crossing edge with \(x\in C,z\in O\), another \(y\in O\) has \(d_H(z)+d_H(y)<14\) by averaging over the other three; a common low neighbor of \(z,y\) gives the third arm \(x,z,s,y\). Thus there are no crossing edges. If \(yz\) is an edge in \(H[O]\), a cycle vertex \(x\) and \(y\) have degree sum at most \(9+3<14\), giving \(x,s,y,z\). Now \(O\) is isolated in \(H\), so \(m\le45\), and \(m=45\) forces \(H[C]=K_{10}\). Insert the core except for an arm endpoint in this clique. Use a common low neighbor of the arm parent and an isolated high vertex to place the last core endpoint and its original leaf, then restore the other leaves. This excludes the last case and proves Theorem~\ref{main}.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage (with overlaps removed) & Surviving pairs\\
+\midrule
+Initial exact tree and edge-count screen & 1016\\
+Cycle forbidden-edge bounds & 359\\
+Cycle-neighborhood mask bound & 289\\
+Intersection with rooted and one-external tests & 202\\
+Path-core exclusion & 171\\
+Nonspanning block envelopes, including spanning \(c=8\) exclusion & 34\\
+Spanning \(c=9\) exclusion & 16\\
+Final \(c=10,11\) exclusions & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The computational files use exhaustive integer enumeration, not a solver tolerance or random graph sampling. The proof-critical graph-to-certificate implications are specified above; the artifact README describes the command order and the role of each program. The Lean companion is deliberately a separate artifact and documents its formalization boundary. At the snapshot used for this draft, the independent order-\(30\) inventory contains 3,965 initial pairs, of which 1,119 remain after the cycle, mask and single-external filters. This is a separate partial calculation and supplies no additional proved order. No claim is made for the remaining interval below Zhao's sufficiently-large-order theorem. This draft makes no bibliographic priority claim. AI-assisted derivations and programs were used; independent review of the manuscript and its certificates is welcome.
+
+
+\section{Two size-independent supporting criteria}
+The following statements concern the even-order hypothesis on \(2k\) vertices and all target trees of order \(k\). They are separate partial cases of the full conjecture; neither is needed for the finite replay.
+
+\begin{proposition}[A dense balanced cut]
+If a balanced cut has at least \(13k^2/16\) crossing edges, every \(k\)-vertex tree embeds.
+\end{proposition}
+\begin{proof}
+Let the tree bipartition have orders \(a\le b=k-a\), and let \(s\le a-1\) count the nonleaves in its larger color (the sum of degree surpluses on that color is \(a-1\)). One shore of the cut contains \(h\ge\lceil k/2\rceil\) high vertices. Write \(M\) for the number of missing crossing edges. Rectangular peeling in the full cut suffices when \(M<(a+1)(b+1)\). Alternatively restrict the first shore to its \(h\) high vertices and remove the leaves in the larger color; the same peeling suffices when \(M<(h-a+1)(k-s+1)\), after which the leaves extend at those high vertices. If the larger color has no nonleaves, the target is a star and can be placed directly. For the other trees, the maximum of the two strict thresholds exceeds \((k-a)\max(a,k/2-a)\), which is at least \(3k^2/16\) on \(0\le a\le k/2\). This is a corollary of the rectangular peeling method of \cite{rivera}, with an arbitrary balanced cut and a choice of the high-heavy shore as in \cite{zhao}.
+\end{proof}
+
+\begin{proposition}[Small vertex separators]
+If deleting at most three vertices separates two surviving high vertices, every \(k\)-vertex tree embeds.
+\end{proposition}
+\begin{proof}
+Let the separator have \(z\le3\) vertices. Each component containing a surviving high vertex has order at least \(k+1-z\). Thus \(z\le1\) is impossible. If \(z=2\), two such components have exactly \(k-1\) vertices each and their high vertices see every other label in their own component plus separator. If \(z=3\), the two wings can be grouped into orders \(k-2,k-1\) (absorb an extra vertex into the larger wing when necessary). The high vertices in the small wing are universal on that wing plus separator, and those in the large wing miss at most one label there. The tiny orders are already covered in \cite{rivera}; the following argument also treats all cases in which such wings exist.
+
+A wing with at least \(p\) high vertices suffices, where \(p\le q\) are the two tree color sizes. Put the smaller color into those highs, and assign the other color in decreasing degrees \(d_1,\ldots,d_q\). The wing plus separator has order at least \(k+1\), so the \(j\)-th vertex has at least \(q+1-d_j\ge j\) allowable labels before excluding its already occupied same-color labels. The inequality follows from \(j(d_j-1)\le p-1<j(q+1-j)\). This uses the worst case of one missing label per high vertex.
+
+Otherwise, both wings have fewer than \(p\) highs. Let \(h\le z\) count high vertices in the separator and \(h_0\) count the highs in the universal wing (either wing when \(z=2\)). Then \(h_0\ge q-h+1\) and \(2h_0\ge k-2h+2\). A path is covered by \cite{blw}. A nonpath tree has at least three leaves; since \(h\le3\), its core has at most \(k-3\le2h_0+1\) vertices. Some color therefore has at most \(h_0\) nonleaves. Delete just enough leaves of that color to fit it into the \(h_0\) universal highs, at most \(q-h_0\le h-1\) leaves. Pin the distinct parents of these leaves to high separator vertices and place all other remaining labels of their color arbitrarily in the universal wing plus separator. All tree edges are respected, and the deleted leaves restore greedily at their high parents. This is a statement about separating surviving high vertices, not global 4-connectivity of the host.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom, \emph{Erd\H{o}s Problem 580}, \url{https://www.erdosproblems.com/580}.
+\bibitem{rivera} B. Marquez Rivera, \emph{Finite core reductions for the vertex formulation of Erd\H{o}s Problem 580}, revision 8, 2026, \url{https://github.com/bmr3/Erdos580Public}.
+\bibitem{zhao} Y. Zhao, \emph{Proof of the \(n/2\)-\(n/2\)-\(n/2\) conjecture for large \(n\)}, Electron. J. Combin. 18 (2011), P27, \href{https://doi.org/10.37236/514}{doi:10.37236/514}.
+\bibitem{riordan} O. Riordan and A. Scott, \emph{A short proof of the Erd\H{o}s--S\'os conjecture}, arXiv:2609.15893v3, 2026, \url{https://arxiv.org/abs/2609.15893v3}.
+\bibitem{ps} D. Piguet and M. J. Stein, \emph{The Loebl--Koml\'os--S\'os conjecture for trees of diameter 5 and for certain caterpillars}, Electron. J. Combin. 15 (2008), R106, \url{https://arxiv.org/abs/0712.3382}.
+\bibitem{blw} C. Bazgan, H. Li and M. Wo\'zniak, \emph{On the Loebl--Koml\'os--S\'os conjecture}, J. Graph Theory 34 (2000), 269--276, \href{https://www.lamsade.dauphine.fr/~bazgan/Papers/JGT00.pdf}{author's copy}.
+\bibitem{kopylov} G. N. Kopylov, \emph{On maximal paths and cycles in a graph}, Soviet Math. Dokl. 18 (1977), 593--596.
+\bibitem{fklv} Z. F\"uredi, A. V. Kostochka, R. Luo and J. Verstra\"ete, \emph{Stability in the Erd\H{o}s--Gallai theorems on cycles and paths, II}, Discrete Math. 341 (2018), 1253--1263, \href{https://users.renyi.hu/~furedi/PUBS3/furedi_238_kostochka_ruthluo_verstraete_Erdos-Gallai-stability_II.pdf}{author's copy}.
+\bibitem{bc} J. A. Bondy and V. Chv\'atal, \emph{A method in graph theory}, Discrete Math. 15 (1976), 111--135, \href{https://www.sciencedirect.com/science/article/pii/0012365X76900789}{journal article}.
+\end{thebibliography}
+\end{document}
+

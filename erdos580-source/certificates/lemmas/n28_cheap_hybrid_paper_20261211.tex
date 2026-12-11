@@ -1,0 +1,51 @@
+
+% Uses lemma/proof environments, amsmath, and the previously established normalization and degree cap.
+\begin{lemma}[Rooted rectangular test with multiple leaf parents]\label{lem:cheap-hybrid}
+Let \(G\) be a normalized \(T\)-free candidate with \(V(G)=L\sqcup S\), \(|L|=|S|=k\), \(d_G(x)=k\) for \(x\in L\), and \(S\) independent. Set \(H=G[L]\), \(B=G[L,S]\), \(m=e(H)\), and \(E=e(B)=k^2-2m\). Let \(F\) be the tree obtained from \(T\) by deleting its original leaves, \(f=|F|\), and \(\ell_v=|N_T(v)\setminus V(F)|\). Write \(F=A\sqcup C\) for its oriented bipartition, \(a=|A|\), \(b=|C|\), and fix \(w\in C\) with \(\lambda=\ell_w>0\). Put
+\[
+ j=d_F(w),\qquad t=\sum_{v\in C\setminus\{w\}}\ell_v,\qquad
+ D_0=a+t,\qquad D_1=a+t+\lambda .
+\]
+Suppose \(d_G(s)\le U\) for every \(s\in S\). Define
+\[
+ R(k,g)=
+ \begin{cases}
+ kg,&g<b\ \text{or}\ k<a,\\
+ (b-1)k+(a-1)(g-b+1),&\text{otherwise}.
+ \end{cases}
+\]
+Then at least one of the following alternatives holds:
+\begin{enumerate}
+\item There is an integer \(0\le g_0\le k\), with \(g_0=0\) if \(U<D_0\), such that
+\[
+ g_0D_0\le E\le(k-g_0)\min(U,D_0-1)+\min(g_0U,R(k,g_0)).
+\]
+\item There are integers \(a\le x\le k\) and \(0\le g\le k-b\) satisfying
+\begin{align*}
+ &g=0\ \text{or}\ W_x\ge D_1,\qquad
+  gD_1\le E\le gW_x+(k-g)\min(U,D_1-1),\\
+ &E\ge kx-M_x,\qquad
+ g(x-j+1)+(k-g)\max(0,x-D_1+1)\le M_x,
+\end{align*}
+where \(W_x=\min(U,k-x+j-1)\) and \(M_x\) is the minimum of
+\[
+ 2m,\qquad m+\min\!\left\{\binom{x}{2},\left\lfloor\frac{x(f-2)}{2}\right\rfloor\right\},\qquad x(k-1),
+\]
+and, when \(j=1\), additionally \(x(D_0-1)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If the subgraph of \(B\) on \(L\) and the \(S\)-vertices of original degree at least \(D_0\) has no subgraph with minimum degrees \(b\) on \(L\) and \(a\) on \(S\), rectangular peeling gives the first alternative, with \(g_0\) its number of \(S\)-vertices.
+
+Otherwise let \(X,Y\) be its two surviving parts. Suppose an \(s\in S\) of original degree at least \(D_1\) has at least \(j\) neighbors in \(X\). Send \(w\) to \(s\), and preassign each of the \(j\) components of \(F-w\) a distinct root in \(N_B(s)\cap X\); its root is the former neighbor of \(w\). Reserving \(s\) reduces the required degrees to \(b-1\) on \(X\) and \(a\) on \(Y\setminus\{s\}\). Embed the rooted forest greedily, counting all preassigned vertices as occupied: before the next image is selected there are fewer than \(a\) occupied images on \(L\) if its side is \(L\), and fewer than \(b-1\) on the available \(S\)-side if its side is \(S\). Now occupy \(t\) fresh \(L\)-neighbors for the original leaves of the other \(S\)-parents, since each of those parents has degree at least \(a+t\) and initially exactly \(a\) images lie in \(L\). Next attach the \(\lambda\) leaves at \(s\), which has degree at least \(a+t+\lambda\). All remaining leaf parents lie in \(L\), so each remaining leaf can be attached using degree \(k\). This is a contradiction.
+
+In particular each degree-at-least-\(D_1\) vertex has at most \(j-1\) neighbors in \(X\), and none belongs to \(Y\) because \(j\le a\) and every vertex of \(Y\) has at least \(a\) such neighbors. With \(x=|X|\) and \(g=|\{s\in S:d_G(s)\ge D_1\}|\), these observations yield \(x\ge a\), \(g\le k-b\), and the asserted column degree bounds. Normalization says that the number of missing edges between \(X\) and \(S\) equals \(\sum_{u\in X}d_H(u)\). This sum is at most \(2m\), at most \(x(k-1)\), and at most \(m+e(H[X])\). Since \(H[X]\) is \(F\)-free (an \(F\) in \(L\) extends by degree \(k\)), the ordinary Erd\H{o}s--S\'os theorem gives \(e(H[X])\le\lfloor x(f-2)/2\rfloor\). If \(j=1\), send the former neighbor of \(w\) to any \(u\in X\), embed \(F-w\) greedily, and attach the \(t\) leaves at \(S\)-parents as before. Exactly \(a+t\) positions of \(L\) are occupied, including \(u\) itself, so \(d_H(u)\ge a+t\) would let us place \(w\) in \(L\) and finish. Hence \(d_H(u)\le D_0-1\) for every \(u\in X\). This proves the bound \(M_x\). Counting actual edges or missing edges in the \(X\)-by-\(S\) rectangle gives the remaining two inequalities in the second alternative.
+\end{proof}
+
+\paragraph{Finite check.}
+For each of the \(1{,}016\) screened \((T,m)\) pairs on the \(117\) residual \(14\)-vertex tree types, take
+\[
+ U=\min\!\left(k-1,\max\!\left(f-1+\max_{v\in F}\ell_v,\,
+ \left\lceil\frac{(k+1)(f-2)}{2}\right\rceil-m\right)-1\right)
+\]
+from the one-external-vertex lemma. Test both orientations and every \(w\) with \(\ell_w>0\); discard a pair if for some such choice neither alternative in Lemma~\ref{lem:cheap-hybrid} has an integer solution. The exact integer replay discards \(132\) pairs and leaves \(884\) pairs on \(113\) types. This is a reduction of the original screened input, not a count disjoint from other filters and not by itself a proof at host order \(28\).

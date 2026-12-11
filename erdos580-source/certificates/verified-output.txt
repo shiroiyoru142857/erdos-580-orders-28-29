@@ -1,0 +1,12 @@
+Python 3.12.16 Node v24.24.0
+Baseline: 3159 nonisomorphic 14-vertex trees; 117 residual types / 1016 pairs
+Cycle clauses: 53 types / 359 pairs
+One-low cycle masks: 53 types / 289 pairs
+Independent rooted screens: both remove exactly 132 baseline pairs (884 remain)
+Pendant reversal: 29 baseline pairs removed, before intersections
+Intersection + P10-spine theorem: 41 types / 171 pairs
+Block envelopes: 149/149 c8 and 68/68 separable c9; 15 types / 34 pairs remain
+Spanning c9: 412 + 4 stable complement realizations, zero failing prescribed paths; 16 pairs remain
+[[17, 10, 81, {1: 5, 2: 320, 3: 10080}, 3639], [17, 11, 80, {1: 11, 2: 517, 3: 15488}, 177], [92, 10, 81, {2: 440, 3: 11345}, 1291]]
+SPIDER 81 4
+Residual tree-edge-circumference triples: 0. The paper's analytic inputs give n=28; vertex deletion gives n=29.

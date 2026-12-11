@@ -1,0 +1,14 @@
+# Single-external degree cap by pendant reversal
+
+This is the extra cap used by the independent 29-pair screen. Write F for the core, f for its order, and ℓ(v) for the number of deleted original leaves at v. S is the independent low side of a normalized 14+14 host.
+
+## Stronger actual one-external embedding: unloaded pendant reversal
+
+Assume all positive ℓ(v) occur only at leaves of F, with the neighbor of every loaded leaf unloaded. For each loaded leaf v0 follow its F-path inward through q consecutive unloaded degree-two vertices v1,…,v_q until the first branch or opposite leaf. If the next vertex v_{q+1} is an unloaded branch, assign the arm allowance t_leaf=q+1. Otherwise assign t_leaf=max(1,q) (the direct swap for t=1 always works when the unloaded parent exists). Write t_p for the allowance of loaded leaf p, and D*=max_p[f−1+ℓ(p)−t_p], equivalently t=f−D*. If |N_G(s)|≥D*, then ANY embedding of F in H+s extends. If s is unoccupied or its role is unloaded, all original leaves can be added at L. If s has loaded role p and at least ℓ(p) unused L neighbors, first attach all its leaves. Otherwise at most ℓ(p)−1 of its neighbors are free, so it has at least f−t_p occupied L neighbors out of f−1, with at most t_p−1 missed. Apply the reversal argument with that role-specific t_p.
+
+Label original path images (s,x1,x2,…). For an unloaded degree-two endpoint at depth j≥1, put s in the v_j role, and put x_j,x_{j−1},…,x1 in roles v0,…,v_{j−1}. This is an injective reversal. The reverse internal edges are old path edges, x1−s was an old edge, and the one remaining edge from v_j to its successor holds when s sees x_{j+1}. The whole prefix other than v0 is unloaded; v0 now is in L. If t_p≤q, there are t_p distinct possible successor images and at most t_p−1 misses, so one works. If t_p=q+1 and v_{t_p} is a branch, first try all q degree-two endpoints. If none works, every missed L image is precisely one of the q successors x2,…,x_t inside the prefix. Hence s sees every original image of the other neighbors of v_t outside the prefix. Put s at this unloaded branch with the same reversal, and all its other old incidences are preserved. This includes immediate branching t=1: no misses, swap directly. Remaining leaves add at L.
+
+This strengthens the manuscript's single-external degree cap to d(s)≤max{f−t, E_0−m}−1 (intersect with k−1 and every old bound), where E_0=ceil((k+1)(f−2)/2). Add one to E_0 if t≥2 and f−1 divides k+1. The equality guard is essential: a lower qualified degree may now be f−2, allowing an Erdős–Sós equality union of K_{f−1}. If t=1 the vertex is already above equality regularity; if f−1 does not divide k+1 the nonstar equality partition is impossible; otherwise demand strict density.
+
+
+All 29 excluded (tree,m) pairs have f=9 or 10; f−1 does not divide 15, so the equality exception is inactive. See data/core_spine_hall_k14_ids_20261211.json. The replay recalculates these exact IDs by canonical tree code.
